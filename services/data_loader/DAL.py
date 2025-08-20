@@ -1,11 +1,11 @@
 import pymongo
-from data_loader.record_structure import Soldier
+from services.data_loader.record_structure import Soldier
 
 class DataLoader:
 
     @staticmethod
     def data_loader():
-        client = pymongo.MongoClient("mongodb://localhost:27017/")
+        client = pymongo.MongoClient("mongodb://localhost:27017")
         db = client["enemy_soldiers"]
         return db
 
@@ -14,7 +14,7 @@ class DataLoader:
         db = DataLoader.data_loader()
         collections = db["soldier_details"]
         data = collections.find({},{"_id":0})
-        return data
+        return list(data)
 
     @staticmethod
     def insert_document(data: Soldier):
